@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Shoothakilli Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Project Shoothakilli</h1>
+    <p>Multiplayer game in Unreal Engine: who is testing what, on which build, and why.</p>
+  </header>
+
+  <main>
+    <section id="counts" class="counts" aria-label="Test counts"></section>
+
+    <section>
+      <h2>What's going on now</h2>
+      <p class="hint">The latest update for each test.</p>
+      <div id="current" class="cards"></div>
+    </section>
+
+    <section>
+      <h2>All updates</h2>
+      <div class="filters">
+        <label>Person <select id="f-name"></select></label>
+        <label>Status <select id="f-status"></select></label>
+        <label>Search <input id="f-text" type="search" placeholder="test, build, player, notes"></label>
+      </div>
+      <div id="history" class="cards"></div>
+    </section>
+
+    <section>
+      <h2>Post an update</h2>
+      <p class="hint">Fill this in, copy the message, and paste it to Claude Code opened in this project's folder.</p>
+      <form id="form">
+        <label>Your name <input name="name" required></label>
+        <label>Test <input name="test" required></label>
+        <label>Status <select name="status"></select></label>
+        <label>Build (optional) <input name="build" placeholder="version or commit"></label>
+        <label>Players (optional) <input name="players" placeholder="who joined the test"></label>
+        <label class="wide">Objective <textarea name="objective" rows="2" required></textarea></label>
+        <label class="wide">Process <textarea name="process" rows="3" required></textarea></label>
+        <label class="wide">Notes (optional) <textarea name="notes" rows="2"></textarea></label>
+        <button type="submit">Copy message for Claude</button>
+      </form>
+      <p id="form-result" role="status"></p>
+      <textarea id="message" rows="10" readonly hidden aria-label="Message for Claude"></textarea>
+    </section>
+  </main>
+
+  <script src="updates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
