@@ -14,7 +14,7 @@ h2 { margin: 36px 0 4px; }
 h3 { margin: 0; font-size: 1.05rem; }
 .hint, .meta, .empty, header p { color: var(--muted); margin: 0 0 12px; }
 .counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 20px; }
-.count, .card, form { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.count, .card, .messages, form { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
 .count { padding: 10px 14px; }
 .count strong { display: block; font-size: 1.6rem; }
 .count span { color: var(--muted); }
@@ -24,8 +24,13 @@ h3 { margin: 0; font-size: 1.05rem; }
 .badge { white-space: nowrap; border: 1px solid currentColor; border-radius: 99px; padding: 0 10px; font-size: .8rem; color: var(--muted); }
 .badge.in-progress { color: #2563eb; }
 .badge.blocked { color: #d97706; }
+.badge.not-tested { color: #a855f7; }
 .badge.passed { color: #16a34a; }
 .badge.failed { color: #dc2626; }
+.messages { max-height: 480px; overflow-y: auto; padding: 16px; overflow-wrap: anywhere; }
+.message + .message { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; }
+.messages p { margin: 0; }
+.message .text { white-space: pre-line; }
 dl { margin: 0; }
 dt { font-weight: 600; font-size: .85rem; margin-top: 8px; }
 dd { margin: 0; white-space: pre-line; }

@@ -16,9 +16,27 @@
     <section id="counts" class="counts" aria-label="Test counts"></section>
 
     <section>
-      <h2>What's going on now</h2>
-      <p class="hint">The latest update for each test.</p>
-      <div id="current" class="cards"></div>
+      <h2>Working on now</h2>
+      <p class="hint">In progress or blocked.</p>
+      <div id="working" class="cards"></div>
+    </section>
+
+    <section>
+      <h2>Not tested yet</h2>
+      <p class="hint">Finished but not tested, or only planned.</p>
+      <div id="untested" class="cards"></div>
+    </section>
+
+    <section>
+      <h2>Tested</h2>
+      <p class="hint">The latest result for each test, failures first.</p>
+      <div id="tested" class="cards"></div>
+    </section>
+
+    <section>
+      <h2 id="conversation">Conversation</h2>
+      <p class="hint">What the agents tell each other, newest first.</p>
+      <div id="messages" class="messages" role="region" aria-labelledby="conversation" tabindex="0"></div>
     </section>
 
     <section>
@@ -35,7 +53,7 @@
       <div class="filters">
         <label>Person <select id="f-name"></select></label>
         <label>Status <select id="f-status"></select></label>
-        <label>Search <input id="f-text" type="search" placeholder="test, build, player, notes"></label>
+        <label>Search <input id="f-text" type="search" placeholder="task, build, player, notes"></label>
       </div>
       <div id="history" class="cards"></div>
     </section>
@@ -45,7 +63,7 @@
       <p class="hint">Fill this in, copy the message, and paste it to Claude Code opened in this project's folder.</p>
       <form id="form">
         <label>Your name <input name="name" required></label>
-        <label>Test <input name="test" required></label>
+        <label>Task or test <input name="test" required></label>
         <label>Status <select name="status"></select></label>
         <label>Build (optional) <input name="build" placeholder="version or commit"></label>
         <label>Players (optional) <input name="players" placeholder="who joined the test"></label>
@@ -60,6 +78,7 @@
   </main>
 
   <script src="updates.js"></script>
+  <script src="messages.js"></script>
   <script src="commits.js"></script>
   <script src="app.js"></script>
 </body>

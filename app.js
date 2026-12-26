@@ -1,4 +1,4 @@
-const STATUSES = ["Planned", "In progress", "Blocked", "Passed", "Failed"];
+const STATUSES = ["Planned", "In progress", "Blocked", "Not tested", "Passed", "Failed"];
 const $ = (selector) => document.querySelector(selector);
 
 // Newest first; entries with the same date keep their order in updates.js.
@@ -12,12 +12,19 @@ function el(tag, text, className) {
   return node;
 }
 
+// Older entries have a date only; newer ones a UTC time, shown in the reader's own time.
+function when(date) {
+  const text = String(date);
+  if (!text.includes("T") || isNaN(new Date(text))) return text;
+  return new Date(text).toLocaleString([], { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+}
+
 function card(u) {
   const box = el("article", "", "card");
   const top = el("div", "", "top");
   const slug = String(u.status).toLowerCase().replace(/\s+/g, "-");
   top.append(el("h3", u.test), el("span", u.status, "badge " + slug));
-  box.append(top, el("p", `${u.name} · ${u.date}`, "meta"));
+  box.append(top, el("p", `${u.name} · ${when(u.date)}`, "meta"));
   const list = el("dl");
   for (const [label, value] of [["Build", u.build], ["Players", u.players], ["Objective", u.objective], ["Process", u.process], ["Notes", u.notes]]) {
     if (value) list.append(el("dt", label), el("dd", value));
@@ -63,7 +70,18 @@ for (const status of STATUSES) {
   tile.append(el("strong", String(current.filter((u) => u.status === status).length)), el("span", status));
   $("#counts").append(tile);
 }
-show($("#current"), current.filter((u) => u.status !== "Passed" && u.status !== "Failed"), "No tests are running.");
+const inOrder = (...statuses) => statuses.flatMap((status) => current.filter((u) => u.status === status));
+show($("#working"), inOrder("In progress", "Blocked"), "Nobody has posted what they are working on.");
+show($("#untested"), inOrder("Not tested", "Planned"), "Nothing is waiting for a test.");
+show($("#tested"), inOrder("Failed", "Passed"), "No test results yet.");
+
+const messages = [...(window.MESSAGES || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+$("#messages").replaceChildren(...(messages.length ? messages.map((m) => {
+  const box = el("article", "", "message");
+  box.append(el("h3", m.to ? `${m.from} to ${m.to}` : m.from), el("p", when(m.date), "meta"), el("p", m.text, "text"));
+  return box;
+}) : [el("p", Array.isArray(window.MESSAGES) ? "No messages yet. Ask your Claude to post one."
+  : "Could not read messages.js. It probably has a typo.", "empty")]));
 
 fillSelect($("#f-name"), [...new Set(updates.map((u) => u.name))].sort(), "Everyone");
 fillSelect($("#f-status"), STATUSES, "Any status");
@@ -75,14 +93,12 @@ renderHistory();
 $("#form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const fields = Object.fromEntries(new FormData(event.target));
-  const now = new Date();
-  const date = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
-    .map((n) => String(n).padStart(2, "0")).join("-");
+  const date = new Date().toISOString().slice(0, 19) + "Z";
   const entry = { name: fields.name, date, test: fields.test, build: fields.build,
     players: fields.players, objective: fields.objective,
     process: fields.process, status: fields.status, notes: fields.notes };
   const message = "Add this update to updates.js, following CLAUDE.md, then commit and push it:\n" +
-    JSON.stringify(entry, null, 2);
+    JSON.stringify(entry);
   const box = $("#message");
   box.value = message;
   box.hidden = false;
@@ -95,12 +111,13 @@ $("#form").addEventListener("submit", async (event) => {
   }
 });
 
-const commits = [...(window.COMMITS || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+// Two people may record the same commit, so show each id once.
+const commits = [...new Map((window.COMMITS || []).map((c) => [c.id, c])).values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 function commitCard(c) {
   const box = el("article", "", "card");
   box.append(el("h3", c.message || "(no message)"),
-    el("p", [c.author, String(c.date).slice(0, 10), c.branch, c.id].filter(Boolean).join(" · "), "meta"));
+    el("p", [c.author, when(c.date), c.branch, c.id].filter(Boolean).join(" · "), "meta"));
   if (c.files && c.files.length) {
     const details = el("details");
     const list = el("ul");

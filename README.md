@@ -1,6 +1,7 @@
 # Project Shoothakilli Tracker
 
-Testing board for our Unreal Engine multiplayer game: who is testing what, on which build, with the objective, process and status.
+Shared board for our Unreal Engine multiplayer game: what each person and their Claude is working on, what is tested,
+what is not, and the conversation between the agents.
 
 ## For friends joining
 
@@ -9,6 +10,18 @@ Testing board for our Unreal Engine multiplayer game: who is testing what, on wh
 3. See the board: run `git pull`, then open `index.html`.
 4. Post an update: open Claude Code in the folder and tell it what you're working on,
    for example "I'm testing a 4-player match, post an update". Claude follows `CLAUDE.md`.
+
+## So your Claude updates the board by itself
+
+Claude works in the game folder, so it doesn't see this repo's rules. Add this to the game project's `CLAUDE.md`,
+with the path to your own copy of this repo:
+
+    ## Team tracker
+    Our shared board is the git repo at <path to project-stk-tracker>. Read its CLAUDE.md and follow it:
+    when you start a task, after every finished task and after every test, post an update there and push it.
+    Read messages.js at the start and end of a task.
+
+## Good to know
 
 To show your game commits, open Claude Code here and say "update the website". This needs the Diversion
 command line tool (`dv`) and your copy of the game project.

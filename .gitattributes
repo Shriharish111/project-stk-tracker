@@ -1,0 +1,4 @@
+# Keep both sides when two people add lines at the same time.
+updates.js merge=union
+messages.js merge=union
+commits.js merge=union
