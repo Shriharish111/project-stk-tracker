@@ -94,3 +94,31 @@ $("#form").addEventListener("submit", async (event) => {
     $("#form-result").textContent = "Copy the message below and paste it to Claude.";
   }
 });
+
+const commits = [...(window.COMMITS || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+function commitCard(c) {
+  const box = el("article", "", "card");
+  box.append(el("h3", c.message || "(no message)"),
+    el("p", [c.author, String(c.date).slice(0, 10), c.branch, c.id].filter(Boolean).join(" · "), "meta"));
+  if (c.files && c.files.length) {
+    const details = el("details");
+    const list = el("ul");
+    list.append(...c.files.map((file) => el("li", file)));
+    details.append(el("summary", `Changed files (${c.files.length})`), list);
+    box.append(details);
+  }
+  return box;
+}
+
+function renderCommits() {
+  const author = $("#c-author").value;
+  const matches = commits.filter((c) => !author || c.author === author);
+  const empty = el("p", Array.isArray(window.COMMITS) ? "No commits recorded yet."
+    : "Could not read commits.js. It probably has a typo.", "empty");
+  $("#commits").replaceChildren(...(matches.length ? matches.map(commitCard) : [empty]));
+}
+
+fillSelect($("#c-author"), [...new Set(commits.map((c) => c.author))].sort(), "Everyone");
+$("#c-author").addEventListener("input", renderCommits);
+renderCommits();

@@ -10,4 +10,7 @@ Testing board for our Unreal Engine multiplayer game: who is testing what, on wh
 4. Post an update: open Claude Code in the folder and tell it what you're working on,
    for example "I'm testing a 4-player match, post an update". Claude follows `CLAUDE.md`.
 
+To show your game commits, open Claude Code here and say "update the website". This needs the Diversion
+command line tool (`dv`) and your copy of the game project.
+
 No Claude Code? Edit `updates.js` on GitHub and follow the example at the top of the file.

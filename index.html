@@ -22,6 +22,15 @@
     </section>
 
     <section>
+      <h2>Game commits</h2>
+      <p class="hint">From Diversion. Ask Claude to "update the website" to refresh this.</p>
+      <div class="filters">
+        <label>Committed by <select id="c-author"></select></label>
+      </div>
+      <div id="commits" class="cards"></div>
+    </section>
+
+    <section>
       <h2>All updates</h2>
       <div class="filters">
         <label>Person <select id="f-name"></select></label>
@@ -51,6 +60,7 @@
   </main>
 
   <script src="updates.js"></script>
+  <script src="commits.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
