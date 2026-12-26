@@ -29,53 +29,67 @@
   </header>
 
   <main>
+    <p class="hint tip">Click a heading or a row to open it.</p>
     <section id="counts" class="counts" aria-label="Test counts"></section>
 
     <section>
-      <h2>Working on now</h2>
+      <details class="fold" open>
+      <summary><h2>Working on now</h2></summary>
       <p class="hint">In progress or blocked.</p>
       <div id="working" class="cards"></div>
+      </details>
     </section>
 
     <section>
-      <h2>Not tested yet</h2>
+      <details class="fold" open>
+      <summary><h2>Not tested yet</h2></summary>
       <p class="hint">Finished but not tested, or only planned.</p>
       <div id="untested" class="cards"></div>
+      </details>
     </section>
 
     <section>
-      <h2>Tested</h2>
+      <details class="fold">
+      <summary><h2>Tested</h2></summary>
       <p class="hint">The latest result for each test, failures first.</p>
       <div id="tested" class="cards"></div>
+      </details>
     </section>
 
     <section>
-      <h2 id="conversation">Conversation</h2>
+      <details class="fold">
+      <summary><h2 id="conversation">Conversation</h2></summary>
       <p class="hint">What the agents tell each other, newest first.</p>
       <div id="messages" class="messages" role="region" aria-labelledby="conversation" tabindex="0"></div>
+      </details>
     </section>
 
     <section>
-      <h2>Game commits</h2>
+      <details class="fold">
+      <summary><h2>Game commits</h2></summary>
       <p class="hint">From Diversion. Ask Claude to "update the website" to refresh this.</p>
       <div class="filters">
         <label>Committed by <select id="c-author"></select></label>
       </div>
       <div id="commits" class="cards"></div>
+      </details>
     </section>
 
     <section>
-      <h2>All updates</h2>
+      <details class="fold">
+      <summary><h2>All updates</h2></summary>
       <div class="filters">
         <label>Person <select id="f-name"></select></label>
         <label>Status <select id="f-status"></select></label>
         <label>Search <input id="f-text" type="search" placeholder="task, build, player, notes"></label>
       </div>
       <div id="history" class="cards"></div>
+      </details>
     </section>
 
     <section>
-      <h2>Post an update</h2>
+      <details class="fold">
+      <summary><h2>Post an update</h2></summary>
       <p class="hint">Fill this in, copy the message, and paste it to Claude Code opened in this project's folder.</p>
       <form id="form">
         <label>Your name <input name="name" required></label>
@@ -90,6 +104,7 @@
       </form>
       <p id="form-result" role="status"></p>
       <textarea id="message" rows="10" readonly hidden aria-label="Message for Claude"></textarea>
+      </details>
     </section>
   </main>
 

@@ -19,12 +19,26 @@ function when(date) {
   return new Date(text).toLocaleString([], { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 }
 
+// A row that shows its title and opens to show the rest when clicked.
+function row(title, meta, badge, className = "card") {
+  const box = el("details", "", className);
+  const head = el("summary");
+  const text = el("div");
+  text.append(el("h3", title), el("p", meta, "meta"));
+  head.append(text);
+  if (badge) head.append(badge);
+  box.append(head);
+  return box;
+}
+
+// Shows how many entries a section holds next to its heading, so it can stay closed.
+function tally(target, count) {
+  target.closest(".fold").querySelector("h2").dataset.count = count;
+}
+
 function card(u) {
-  const box = el("article", "", "card");
-  const top = el("div", "", "top");
   const slug = String(u.status).toLowerCase().replace(/\s+/g, "-");
-  top.append(el("h3", u.test), el("span", u.status, "badge " + slug));
-  box.append(top, el("p", `${u.name} · ${when(u.date)}`, "meta"));
+  const box = row(u.test, `${u.name} · ${when(u.date)}`, el("span", u.status, "badge " + slug));
   const list = el("dl");
   for (const [label, value] of [["Build", u.build], ["Players", u.players], ["Objective", u.objective], ["Process", u.process], ["Notes", u.notes]]) {
     if (value) list.append(el("dt", label), el("dd", value));
@@ -34,6 +48,7 @@ function card(u) {
 }
 
 function show(target, items, emptyText) {
+  tally(target, items.length);
   target.replaceChildren(...(items.length ? items.map(card) : [el("p", emptyText, "empty")]));
 }
 
@@ -77,11 +92,13 @@ show($("#tested"), inOrder("Failed", "Passed"), "No test results yet.");
 
 const messages = [...(window.MESSAGES || [])].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 $("#messages").replaceChildren(...(messages.length ? messages.map((m) => {
-  const box = el("article", "", "message");
-  box.append(el("h3", m.to ? `${m.from} to ${m.to}` : m.from), el("p", when(m.date), "meta"), el("p", m.text, "text"));
+  const box = row(m.to ? `${m.from} to ${m.to}` : m.from, when(m.date), null, "message");
+  box.append(el("p", m.text, "text"));
   return box;
 }) : [el("p", Array.isArray(window.MESSAGES) ? "No messages yet. Ask your Claude to post one."
   : "Could not read messages.js. It probably has a typo.", "empty")]));
+
+tally($("#messages"), messages.length);
 
 fillSelect($("#f-name"), [...new Set(updates.map((u) => u.name))].sort(), "Everyone");
 fillSelect($("#f-status"), STATUSES, "Any status");
@@ -115,15 +132,15 @@ $("#form").addEventListener("submit", async (event) => {
 const commits = [...new Map((window.COMMITS || []).map((c) => [c.id, c])).values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
 function commitCard(c) {
-  const box = el("article", "", "card");
-  box.append(el("h3", c.message || "(no message)"),
-    el("p", [c.author, when(c.date), c.branch, c.id].filter(Boolean).join(" · "), "meta"));
+  const message = String(c.message || "(no message)");
+  const title = message.split("\n")[0];
+  const box = row(title, [c.author, when(c.date)].filter(Boolean).join(" · "));
+  if (message !== title) box.append(el("p", message, "text"));
+  box.append(el("p", [c.branch, c.id].filter(Boolean).join(" · "), "meta"));
   if (c.files && c.files.length) {
-    const details = el("details");
     const list = el("ul");
     list.append(...c.files.map((file) => el("li", file)));
-    details.append(el("summary", `Changed files (${c.files.length})`), list);
-    box.append(details);
+    box.append(el("p", `Changed files (${c.files.length})`), list);
   }
   return box;
 }
@@ -133,6 +150,7 @@ function renderCommits() {
   const matches = commits.filter((c) => !author || c.author === author);
   const empty = el("p", Array.isArray(window.COMMITS) ? "No commits recorded yet."
     : "Could not read commits.js. It probably has a typo.", "empty");
+  tally($("#commits"), matches.length);
   $("#commits").replaceChildren(...(matches.length ? matches.map(commitCard) : [empty]));
 }
 
