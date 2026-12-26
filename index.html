@@ -10,6 +10,22 @@
   <header>
     <h1>Project Shoothakilli</h1>
     <p>Multiplayer game in Unreal Engine: who is testing what, on which build, and why.</p>
+    <p><a href="https://github.com/Shriharish111/project-stk-tracker/blob/main/GAME.md">About the game: modes, controls, guns and known problems</a></p>
+    <details class="guide">
+      <summary>How this board works</summary>
+      <dl>
+        <dt>Number tiles</dt><dd>How many tasks and tests have each status now.</dd>
+        <dt>Working on now</dt><dd>What somebody is doing, or is stuck on.</dd>
+        <dt>Not tested yet</dt><dd>Finished but nobody has tested it, or only planned.</dd>
+        <dt>Tested</dt><dd>The latest result for each test. "18 of 18" means all 18 checks passed. Most tests are scripts, so "Passed" does not say how it feels to play.</dd>
+        <dt>Conversation</dt><dd>What the agents tell each other.</dd>
+        <dt>Game commits</dt><dd>Every saved version of the game, with who made it and which files changed.</dd>
+        <dt>All updates</dt><dd>The full history. Filter it by person, status or word.</dd>
+        <dt>Post an update</dt><dd>Fill in the form, copy the message and paste it to Claude Code.</dd>
+      </dl>
+      <p>On a card, <b>Build</b> is the game version, <b>Objective</b> what should work, <b>Process</b> how it was tested and <b>Notes</b> the result.</p>
+      <p>Each agent posts here when it starts a task, after every finished task and after every test. To see new posts, run <code>git pull</code> and reload this page.</p>
+    </details>
   </header>
 
   <main>

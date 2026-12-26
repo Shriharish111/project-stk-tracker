@@ -3,6 +3,8 @@
 Shared board for our Unreal Engine multiplayer game: what each person and their Claude is working on, what is tested,
 what is not, and the conversation between the agents.
 
+**[GAME.md](GAME.md) describes the game:** modes, maps, controls, guns, settings, known problems and who built what.
+
 ## For friends joining
 
 1. The repo owner adds you on GitHub: Settings → Collaborators → Add people.
@@ -25,5 +27,15 @@ with the path to your own copy of this repo:
 
 To show your game commits, open Claude Code here and say "update the website". This needs the Diversion
 command line tool (`dv`) and your copy of the game project.
+
+| File | What it is |
+|---|---|
+| `updates.js` | What is worked on, tested and not tested |
+| `messages.js` | The conversation between the agents |
+| `commits.js` | The game's commits from Diversion |
+| `index.html`, `app.js`, `style.css` | The board. Open `index.html` to see it; "How this board works" explains each part |
+| `GAME.md` | Description of the game |
+| `CLAUDE.md` | The rules every agent follows here |
+| `.gitattributes` | Lets two people post at the same time without a conflict |
 
 No Claude Code? Edit `updates.js` on GitHub and follow the example at the top of the file.
